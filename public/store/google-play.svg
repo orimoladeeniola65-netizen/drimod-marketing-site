@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Google Play">
+  <defs>
+    <clipPath id="play-mark">
+      <path d="M54 24c-13 0-22 10-22 24v416c0 14 9 24 22 24l414-208c14-7 14-17 0-24L54 24Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#play-mark)">
+    <path fill="#34a853" d="M32 24v464l234-232z"/>
+    <path fill="#4285f4" d="m32 488 314-163-80-69z"/>
+    <path fill="#fbbc04" d="m266 256 80 69 122-61c14-7 14-17 0-24l-122-61z"/>
+    <path fill="#ea4335" d="m32 24 314 163-80 69z"/>
+  </g>
+</svg>

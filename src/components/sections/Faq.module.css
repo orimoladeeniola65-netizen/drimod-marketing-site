@@ -1,0 +1,194 @@
+/* ==========================================================================
+   FAQ (after payd.io): heading left; pill tabs + plain accordion right
+   ========================================================================== */
+.section {
+  overflow: hidden;
+  isolation: isolate;
+  /* tinted band (as How it works) with a hairline on top; the white
+     closing section sits above it */
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+/* the page-wide 64px side grid, matched to How it works, For buyers and For vendors */
+.section::before,
+.section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(6, 40, 49, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 40, 49, 0.08) 1px, transparent 1px);
+}
+.section::before {
+  left: 0;
+  background-position: -1px var(--grid-y, 0px);
+  mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.4) 20%, transparent 50%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.4) 20%, transparent 50%);
+}
+.section::after {
+  right: 0;
+  background-position: right -1px top var(--grid-y, 0px);
+  mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.4) 20%, transparent 50%);
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.4) 20%, transparent 50%);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(40px, 7vw, 112px);
+  align-items: start;
+}
+
+/* ------------------------------------------------------------ left */
+.head { max-width: 440px; }
+.pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #eef3f2;
+  color: var(--petrol);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.title {
+  margin: 20px 0 0;
+  font-size: clamp(2rem, 1.3rem + 2.2vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: var(--petrol);
+  text-wrap: balance;
+}
+.intro {
+  margin: 18px 0 0;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--body);
+  text-wrap: pretty;
+}
+.email {
+  color: var(--petrol);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.email:focus-visible { outline: 2px solid var(--green-fill); outline-offset: 3px; border-radius: 2px; }
+
+/* ------------------------------------------------------------ tabs */
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #eef3f2;
+}
+.tabs button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--body);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+.tabs button:hover { color: var(--petrol); }
+.tabs .tabOn,
+.tabs .tabOn:hover { background: var(--petrol); color: var(--white); }
+.tabs button:focus-visible { outline: 2px solid var(--green-fill); outline-offset: 2px; }
+
+/* ------------------------------------------------------------ accordion */
+.list { margin: 28px 0 0; padding: 0; list-style: none; }
+.item { border-bottom: 1px solid var(--line); }
+.qWrap { margin: 0; font: inherit; }
+.q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 24px 0;
+  border: 0;
+  background: none;
+  color: var(--petrol);
+  font: inherit;
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+.q:focus-visible { outline: 2px solid var(--green-fill); outline-offset: 4px; border-radius: 8px; }
+
+/* + in a small soft circle; turns into − when open */
+.icon {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #eef3f2;
+  transition: background-color 0.25s;
+}
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 1.5px;
+  margin: -0.75px 0 0 -5.5px;
+  border-radius: 2px;
+  background: var(--petrol);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s;
+}
+.icon::after { transform: rotate(90deg); }
+.open .icon { background: var(--petrol); }
+.open .icon::before,
+.open .icon::after { background: var(--white); }
+.open .icon::after { transform: rotate(0deg); }
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.open .panel { grid-template-rows: 1fr; }
+.panelInner { overflow: hidden; }
+.a {
+  margin: 0;
+  max-width: 36em;
+  padding: 0 48px 24px 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--body);
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+
+}
+@media (max-width: 600px) {
+  .tabs { display: flex; width: 100%; }
+  .tabs button { flex: 1; min-width: 0; padding-inline: 8px; font-size: 0.875rem; }
+  .q { padding: 20px 0; }
+  .a { padding-right: 8px; }
+}
+@media (max-width: 360px) {
+  .tabs button { padding-inline: 6px; }
+}

@@ -1,0 +1,604 @@
+/* ==========================================================================
+   Drimod app screens, tidied (see AppScreens.tsx). Colours are the app's:
+   page #f0f6f6, petrol cards #10272f, mint buttons #a0e5c9, amber pill.
+   Inside the phone, sizes are cqw of the phone width (1cqw = 2.24px at the
+   224px phone), so everything scales with it.
+   ========================================================================== */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #f0f6f6;
+  font-family: var(--font);
+  font-size: 4.4cqw;
+  line-height: 1.45;
+  color: #10272f;
+}
+
+/* ------------------------------------------------------------ body */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 3.6cqw;
+  padding: 5.4cqw 4.5cqw;
+}
+
+/* the Pay ID card (dark) */
+.payid {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5cqw;
+  padding: 4.5cqw;
+  border-radius: 5.4cqw;
+  background: #10272f;
+  color: #fff;
+}
+.payidTop { display: flex; align-items: center; gap: 3.6cqw; }
+.qr {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18cqw;
+  height: 18cqw;
+  padding: 2.2cqw;
+  border-radius: 3.6cqw;
+  background: #fff;
+}
+.qr img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.eyebrow {
+  display: block;
+  font-size: 3.4cqw;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.64);
+}
+.code {
+  display: block;
+  margin-top: 0.9cqw;
+  font-family: var(--font-mono);
+  font-size: 7.2cqw;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--mint);
+}
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 2.7cqw; }
+.btnGhost,
+.btnMint,
+.btnDark {
+  display: grid;
+  place-items: center;
+  height: 10cqw;
+  border-radius: 999px;
+  font-size: 4cqw;
+  font-weight: 600;
+}
+.btnGhost { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.btnMint { background: #a0e5c9; color: #10272f; }
+
+/* white cards */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 2.7cqw;
+  padding: 4.5cqw;
+  border: 1px solid #e3ecec;
+  border-radius: 5.4cqw;
+  background: #fff;
+}
+.row { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; }
+.mono { font-family: var(--font-mono); font-size: 4cqw; font-weight: 600; letter-spacing: 0.04em; }
+.pill {
+  padding: 0.9cqw 2.7cqw;
+  border-radius: 999px;
+  font-size: 3.4cqw;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pillWait { background: #fdf0c8; color: #8a6412; }
+.pillDone { background: #e3ecfb; color: #2f4f86; } /* the app's "Delivered" pill */
+.pillPaid { background: #dff3ea; color: #1f6b4c; } /* the app's "Payment Made" pill */
+.tx { gap: 1.8cqw; }
+.txItem { font-size: 4.8cqw; font-weight: 600; }
+.muted { color: #5b7470; }
+.amount { font-size: 5.4cqw; font-weight: 700; letter-spacing: -0.02em; }
+
+/* the escrow timeline */
+.cardTitle { font-size: 5.4cqw; font-weight: 700; letter-spacing: -0.02em; }
+.track { display: flex; align-items: center; gap: 1.8cqw; margin: 0.9cqw 0; }
+.dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 9cqw;
+  height: 9cqw;
+  border-radius: 50%;
+  background: #eef3f3;
+  color: #5b7470;
+}
+.dot svg { width: 4.5cqw; height: 4.5cqw; }
+.dotOn { background: #fff; box-shadow: inset 0 0 0 0.6cqw #10272f; color: #10272f; }
+.line { flex: 1; height: 0.45cqw; border-radius: 1px; background: #e3ecec; }
+.stepTitle { font-size: 4.8cqw; font-weight: 700; }
+.text { margin: 0; color: #5b7470; }
+.text b { color: #10272f; }
+.btnDark {
+  justify-self: start;
+  width: max-content;
+  margin-top: 0.9cqw;
+  padding: 0 5.4cqw;
+  background: #10272f;
+  color: #fff;
+}
+
+/* ------------------------------------------- animated transaction details */
+.detailBody {
+  flex: 1;
+  min-height: 0;
+  gap: 3cqw;
+  padding: 2.2cqw 4.2cqw 3.8cqw;
+}
+.detailHeader {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1.5cqw;
+}
+.detailBack {
+  display: flex;
+  flex: none;
+  align-items: center;
+  color: #28766d;
+  line-height: 1.2;
+}
+.detailBack svg { width: 4.8cqw; height: 4.8cqw; }
+.detailTitle {
+  min-width: 0;
+  font-size: 6.8cqw;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.transactionPayid {
+  flex: none;
+  gap: 2.2cqw;
+  padding: 3.6cqw;
+  border-radius: 4.5cqw;
+}
+.transactionPayidTop { gap: 3.2cqw; }
+.transactionQr {
+  flex: none;
+  width: 18.5cqw;
+  height: 18.5cqw;
+  border-radius: 3.6cqw;
+  background-color: #fff;
+  background-image: url("/buyers/transaction-details-reference.png");
+  background-repeat: no-repeat;
+  background-size: 446.6% auto;
+  background-position: 11.8% 32.6%;
+}
+.transactionIdArea { display: flex; flex-direction: column; align-items: flex-start; gap: 1cqw; min-width: 0; }
+.transactionCodeRow { display: flex; align-items: center; gap: 1.2cqw; min-width: 0; }
+.transactionCode {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 6.8cqw;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+}
+.copyIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 6.4cqw;
+  height: 6.4cqw;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.copyIcon svg { width: 3.8cqw; height: 3.8cqw; }
+.transactionActions { grid-template-columns: 1fr 1fr; gap: 1.5cqw; }
+.transactionActions > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+  height: 8.5cqw;
+  padding: 0 0.8cqw;
+  font-size: 3.3cqw;
+  white-space: nowrap;
+}
+.transactionActions svg { flex: none; width: 3.6cqw; height: 3.6cqw; }
+.detailTimelineCard {
+  flex: 1;
+  min-height: 0;
+  padding: 4cqw;
+  border-radius: 4.5cqw;
+  overflow: hidden;
+}
+.detailTimeline {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6.5cqw;
+}
+.detailStep {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 9cqw minmax(0, 1fr);
+  align-items: start;
+  gap: 2.8cqw;
+}
+.detailStep:first-child::after {
+  position: absolute;
+  z-index: 0;
+  top: 4.5cqw;
+  left: 4.3cqw;
+  width: 0.45cqw;
+  height: calc(100% + 6.5cqw);
+  border-radius: 999px;
+  background: #dce7e7;
+  content: "";
+}
+.detailStepIcon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 9cqw;
+  height: 9cqw;
+  border-radius: 50%;
+  background: #eef3f3;
+  color: #5b7470;
+}
+.detailStepIcon svg { width: 4.6cqw; height: 4.6cqw; }
+.detailStepIconActive {
+  background: #fff;
+  box-shadow: inset 0 0 0 0.55cqw #10272f;
+  color: #10272f;
+}
+.detailStepContent { display: flex; flex-direction: column; gap: 1.3cqw; min-width: 0; }
+.detailStepTitle { font-size: 4.3cqw; font-weight: 700; line-height: 1.2; }
+.detailStepText { margin: 0; font-size: 3.25cqw; line-height: 1.3; color: #5b7470; }
+.detailCancel {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: 0.2cqw;
+  padding: 0.8cqw 2.6cqw;
+  border: 0.45cqw solid #10272f;
+  border-radius: 999px;
+  font-size: 2.9cqw;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+/* ------------------------------------------------------------ summary */
+/* outside the phone: real px on the 4px grid */
+.summary {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 36px -24px rgba(6, 40, 49, 0.28);
+  font-family: var(--font);
+  color: #10272f;
+}
+.sumTitle { font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: -0.02em; }
+.sumRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px dashed #dce7e7;
+  font-size: 16px;
+  line-height: 24px;
+}
+.sumRow:nth-child(2) { margin-top: 8px; }
+.sumRow > span { color: #5b7470; }
+.sumRow small { display: block; font-size: 12px; line-height: 16px; color: #7d9490; }
+.sumRow > b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.sumTotal { align-items: center; padding-bottom: 0; border-bottom: 0; }
+.sumTotal > span { font-weight: 600; color: #10272f; white-space: nowrap; }
+.sumTotal > b { font-size: 32px; line-height: 40px; letter-spacing: -0.03em; color: #2f6b4f; }
+
+@media (max-width: 480px) {
+  .summary { padding: 20px; }
+  .sumTitle { font-size: 16px; line-height: 24px; }
+  .sumRow { padding: 12px 0; font-size: 16px; line-height: 24px; }
+  /* the total: label above the figure, so neither wraps */
+  .sumTotal { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .sumTotal > b { font-size: 28px; line-height: 32px; }
+}
+
+/* ------------------------------------------------------------ make a payment */
+.pay {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8cqw;
+  padding: 5.4cqw 4.5cqw 4.5cqw;
+  border-radius: 5.4cqw;
+  background: #10272f;
+  color: #fff;
+}
+.payTitle { font-size: 6cqw; font-weight: 700; letter-spacing: -0.02em; }
+.paySub { margin: 0 0 1.8cqw; font-size: 3.8cqw; color: rgba(255, 255, 255, 0.7); }
+.field {
+  display: flex;
+  align-items: center;
+  gap: 1.8cqw;
+  height: 11cqw;
+  padding: 0 1.2cqw 0 3.6cqw;
+  border-radius: 999px;
+  background: #fff;
+  color: #10272f;
+}
+.search { flex: none; width: 4cqw; height: 4cqw; color: #5b7470; }
+.placeholder,
+.value { flex: 1; display: inline-flex; align-items: center; min-width: 0; font-size: 4cqw; }
+.placeholder { color: #8aa09c; }
+.value { font-family: var(--font-mono); font-weight: 600; letter-spacing: 0.04em; }
+.caret {
+  width: 0.45cqw;
+  height: 4.8cqw;
+  margin-left: 0.4cqw;
+  background: #1fa97a;
+  animation: blink 0.9s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.go {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 8.6cqw;
+  padding: 0 3.6cqw;
+  border-radius: 999px;
+  background: #a0e5c9;
+  font-size: 3.8cqw;
+  font-weight: 600;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.goPressed { transform: scale(0.96); filter: brightness(0.92); }
+/* the finger tap on Continue */
+.tap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12cqw;
+  height: 12cqw;
+  margin: -6cqw 0 0 -6cqw;
+  border: 0.6cqw solid rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  background: rgba(4, 30, 37, 0.22);
+  animation: tap 0.6s ease-out both;
+}
+@keyframes tap {
+  0% { opacity: 0; transform: scale(1.5); }
+  35% { opacity: 1; transform: scale(0.9); }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+.searchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 10cqw;
+  padding: 0 1.2cqw 0 3.6cqw;
+  border: 1px solid #e3ecec;
+  border-radius: 999px;
+  font-size: 3.8cqw;
+}
+.btnSmall {
+  display: grid;
+  place-items: center;
+  height: 7.6cqw;
+  padding: 0 3.6cqw;
+  border-radius: 999px;
+  background: #10272f;
+  font-size: 3.6cqw;
+  font-weight: 600;
+  color: #fff;
+}
+.filters { display: flex; gap: 1.8cqw; font-size: 3.6cqw; font-weight: 500; }
+.filters span {
+  padding: 1.2cqw 3cqw;
+  border: 1px solid #e3ecec;
+  border-radius: 999px;
+}
+.filters .filterOn { border-color: #10272f; background: #10272f; color: #fff; }
+
+/* -------------------------------------------------------- transactions demo */
+.transactionsApp .body {
+  flex: 1;
+  min-height: 0;
+  gap: 2.8cqw;
+  padding: 3.8cqw 4cqw;
+}
+.transactionsApp .pageHead { gap: 1cqw; }
+.transactionsApp .pageSub {
+  max-width: 100%;
+  font-size: 3.4cqw;
+  line-height: 1.25;
+}
+.transactionsApp .pay {
+  gap: 1.8cqw;
+  padding: 3.8cqw;
+  border-radius: 4.5cqw;
+}
+.transactionsApp .payTitle { font-size: 5.6cqw; }
+.transactionsApp .paySub {
+  margin: 0 0 0.3cqw;
+  font-size: 3.5cqw;
+  line-height: 1.35;
+}
+.transactionsApp .field { height: 10cqw; }
+.transactionsApp .go {
+  grid-auto-flow: column;
+  gap: 1.1cqw;
+  padding-inline: 3cqw;
+  white-space: nowrap;
+}
+.goArrow { width: 4cqw; height: 4cqw; }
+.transactionsApp .card {
+  gap: 2.3cqw;
+  padding: 3.6cqw;
+  border-radius: 4.5cqw;
+}
+.transactionsApp .searchRow {
+  height: 9cqw;
+  padding-left: 2.7cqw;
+  font-size: 3.5cqw;
+}
+.searchPrompt {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  min-width: 0;
+}
+.searchPrompt .muted {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.searchPrompt .search { width: 3.8cqw; height: 3.8cqw; }
+.transactionsApp .btnSmall {
+  flex: none;
+  height: 7cqw;
+  padding-inline: 3cqw;
+  font-size: 3.4cqw;
+}
+.transactionsApp .filters {
+  flex-wrap: wrap;
+  gap: 1.3cqw;
+  font-size: 3.35cqw;
+}
+.transactionsApp .filters span {
+  padding: 0.9cqw 2.5cqw;
+  white-space: nowrap;
+}
+.sortRow {
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  font-size: 3.35cqw;
+}
+.sortControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5cqw;
+  margin-left: auto;
+  padding: 0.8cqw 2.2cqw;
+  border: 1px solid #e3ecec;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.sortChevron { width: 3.6cqw; height: 3.6cqw; color: #5b7470; }
+.transactions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8cqw;
+}
+.transactionsApp .tx {
+  gap: 1.4cqw;
+  padding: 2.8cqw 3.2cqw;
+  border-radius: 3.6cqw;
+}
+.transactionsApp .txItem {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 3.8cqw;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.transactionsApp .amount { font-size: 4.6cqw; }
+.transactionsApp .pill { padding: 0.6cqw 1.5cqw; font-size: 2.9cqw; }
+.transactionsApp .tx > .muted { font-size: 3.35cqw; }
+.compactPaymentApp .body {
+  justify-content: flex-start;
+  gap: 2.2cqw;
+  padding: 4.5cqw 4cqw 2.2cqw;
+}
+.compactPaymentApp .pageHead { gap: 0.5cqw; }
+.compactPaymentApp .pageTitle { font-size: 6.3cqw; line-height: 1.1; }
+.compactPaymentApp .pageSub { font-size: 3.1cqw; line-height: 1.24; }
+.compactPaymentApp .pay { gap: 2.2cqw; padding: 4.2cqw 4cqw; border-radius: 4.1cqw; }
+.compactPaymentApp .payTitle { font-size: 5.3cqw; line-height: 1.12; }
+.compactPaymentApp .paySub { margin: 0; font-size: 3cqw; line-height: 1.3; }
+.compactPaymentApp .field { height: 9.5cqw; gap: 1.5cqw; padding: 0 1.8cqw 0 2.6cqw; }
+.compactPaymentApp .field .search { width: 3.4cqw; height: 3.4cqw; }
+.compactPaymentApp .placeholder,
+.compactPaymentApp .value { font-size: 3.4cqw; }
+.compactPaymentApp .go { height: 7.6cqw; gap: 0.7cqw; padding-inline: 2cqw; font-size: 3cqw; }
+.compactPaymentApp .goArrow { width: 3cqw; height: 3cqw; }
+.compactPaymentApp .compactHistory {
+  gap: 1.4cqw;
+  padding: 2.8cqw;
+  border-radius: 4.1cqw;
+}
+.compactPaymentApp .searchRow { height: 8.2cqw; padding-left: 2.4cqw; font-size: 3.1cqw; }
+.compactPaymentApp .btnSmall { height: 6.4cqw; padding-inline: 2.4cqw; font-size: 3cqw; }
+.compactPaymentApp .filters { flex-wrap: nowrap; justify-content: space-between; gap: 0.8cqw; font-size: 3cqw; }
+.compactPaymentApp .filters span { padding: 0.7cqw 1.4cqw; }
+.compactPaymentApp .sortRow { gap: 1cqw; font-size: 3cqw; }
+.compactPaymentApp .sortControl { gap: 0.8cqw; padding: 0.5cqw 1.5cqw; }
+.compactPaymentApp .sortChevron { width: 2.8cqw; height: 2.8cqw; }
+.compactTransactions { display: flex; flex-direction: column; gap: 1.3cqw; }
+.compactTransaction {
+  display: grid;
+  gap: 0.6cqw;
+  padding-top: 1.3cqw;
+  border-top: 1px solid #e3ecec;
+}
+.compactTransaction:first-child { padding-top: 0; border-top: 0; }
+.compactTransactionTop,
+.compactTransactionMeta { display: flex; align-items: center; justify-content: space-between; gap: 1.4cqw; min-width: 0; }
+.compactTransactionTop > b:first-child {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 3.45cqw;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.compactAmount { flex: none; font-size: 3.55cqw; white-space: nowrap; }
+.compactId { font-family: var(--font-mono); font-size: 2.8cqw; letter-spacing: 0.03em; color: #5b7470; }
+.compactPill { padding: 0.35cqw 1.2cqw; font-size: 2.6cqw; }
+.compactVendor { overflow: hidden; color: #5b7470; font-size: 2.75cqw; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ------------------------------------------------------------ vendor */
+.pageHead { display: flex; flex-direction: column; gap: 1.2cqw; }
+.pageTitle { font-size: 7.2cqw; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+.create {
+  display: flex;
+  align-items: center;
+  gap: 3.6cqw;
+  padding: 4.5cqw;
+  border-radius: 5.4cqw;
+  background: #10272f;
+  color: #fff;
+}
+.createPlus,
+.createGo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.createPlus { width: 11cqw; height: 11cqw; background: #a0e5c9; color: #10272f; }
+.createGo { width: 9cqw; height: 9cqw; margin-left: auto; background: rgba(255, 255, 255, 0.08); color: #a0e5c9; }
+.createPlus svg { width: 5cqw; height: 5cqw; }
+.createGo svg { width: 4.5cqw; height: 4.5cqw; }
+.createText { display: flex; flex-direction: column; gap: 0.6cqw; min-width: 0; }
+.createText b { font-size: 5.4cqw; font-weight: 700; letter-spacing: -0.02em; }
+.createText small { font-size: 3.8cqw; color: rgba(255, 255, 255, 0.7); }
+.txInset { border: 0; background: #f4f8f8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .caret, .tap { animation: none; }
+  .go { transition: none; }
+}

@@ -1,0 +1,164 @@
+/* ========================================================================== 
+   Full-bleed hero with the App Soon hand-held phone mockup.
+   ========================================================================== */
+.hero {
+  --hand-stage-size: min(680px, 60vw);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  min-height: max(
+    min(calc(95svh - var(--header-h)), 740px),
+    calc(var(--hand-stage-size) + 48px)
+  );
+  background: linear-gradient(180deg, #041e25 0%, #062831 55%, #0b3a44 100%);
+}
+
+/* Reuse the fine mint grid that fades in from the sides in App Soon. */
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.photo::before,
+.photo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(138, 231, 202, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 231, 202, 0.08) 1px, transparent 1px);
+}
+.photo::before {
+  left: 0;
+  background-position: -1px -1px;
+  mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 62%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 62%);
+}
+.photo::after {
+  right: 0;
+  background-position: right -1px top -1px;
+  mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 62%);
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 62%);
+}
+
+/* ------------------------------------------------------------ left */
+.left {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(72px, 8vh, 96px) clamp(32px, 5vw, 88px) clamp(56px, 6vw, 96px)
+    max(var(--gutter), calc((100vw - 1224px) / 2));
+  color: #fff;
+}
+.copy {
+  width: 100%;
+  max-width: 560px;
+  text-align: left;
+}
+
+.h1 {
+  max-width: 10em;
+  margin: 0;
+  font-size: clamp(2.5rem, 0.9rem + 3.2vw, 4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  color: #fff;
+  text-wrap: balance;
+}
+.lead {
+  max-width: 26em;
+  margin: 24px 0 0;
+  font-size: clamp(16px, 0.95rem + 0.4vw, 20px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+  text-wrap: pretty;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: 32px;
+}
+.ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.ghost:hover { background: rgba(255, 255, 255, 0.17); }
+.ghost svg { transition: translate 0.2s var(--ease); }
+.ghost:hover svg { translate: 3px 0; }
+
+/* ------------------------------------------------------------ hand-held phone */
+.right {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.handStage {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 50%;
+  width: var(--hand-stage-size);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+}
+.hand {
+  z-index: 1;
+  object-fit: contain;
+  object-position: center;
+}
+.handStage .device {
+  position: absolute;
+  top: 8.9%;
+  left: 17.1%;
+  z-index: 3;
+  width: 34.9%;
+  aspect-ratio: 0.508;
+  transform: rotate(-0.7deg);
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero { --hand-stage-size: min(520px, 52vw); }
+}
+@media (max-width: 900px) {
+  .hero {
+    --hand-stage-size: min(600px, 100vw);
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .left { padding: 64px var(--gutter) 40px; }
+  .copy { transform: none; }
+  .right { height: var(--hand-stage-size); }
+  .handStage {
+    top: auto;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 767px) {
+  .hero { --hand-stage-size: min(540px, 135vw); }
+  .right { height: var(--hand-stage-size); }
+  .ctas { max-width: 420px; }
+  .handStage { left: 66%; }
+}
+@media (max-width: 600px) {
+  .left { padding-top: 56px; }
+  .h1 { font-size: clamp(2.25rem, 9.5vw, 2.75rem); letter-spacing: -0.045em; text-wrap: wrap; }
+  .lead { margin-top: 12px; line-height: 1.5; }
+  .ctas { width: 100%; margin-top: 24px; gap: 16px; }
+  .ctas > a { width: 100%; }
+}

@@ -1,0 +1,167 @@
+/* ========================================================================== 
+   Mobile app announcement: a full-width dark brand section
+   ========================================================================== */
+.section {
+  --section-space: clamp(40px, 6vw, 64px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: var(--section-space) 0;
+  background: linear-gradient(180deg, #041e25 0%, #062831 55%, #0b3a44 100%);
+  color: var(--white);
+}
+
+/* Fine mint grid fades inward from the edges, as in Built-in Protection. */
+.section::before,
+.section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(138, 231, 202, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 231, 202, 0.08) 1px, transparent 1px);
+}
+.section::before {
+  left: 0;
+  background-position: -1px -1px;
+  mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 62%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 62%);
+}
+.section::after {
+  right: 0;
+  background-position: right -1px top -1px;
+  mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 62%);
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 62%);
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(40px, 7vw, 104px);
+  align-items: center;
+}
+
+/* ------------------------------------------------------------ copy */
+.copy {
+  width: 100%;
+  max-width: 540px;
+  align-self: start;
+}
+.pill {
+  display: inline-block;
+  padding: 4px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 24px;
+}
+.title {
+  max-width: 11em;
+  margin: 16px 0 0;
+  font-size: clamp(2.25rem, 1.35rem + 2.3vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.sub {
+  max-width: 28em;
+  margin: 16px 0 0;
+  font-size: clamp(16px, 0.95rem + 0.4vw, 20px);
+  line-height: 1.6;
+  color: var(--on-dark);
+  text-wrap: pretty;
+}
+
+/* Store announcements: recognizable marks with plain text, no button cards. */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.badges li { flex: 0 1 auto; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  user-select: none;
+}
+.logo { flex: none; width: 32px; height: 32px; object-fit: contain; }
+.badgeText { display: flex; flex-direction: column; line-height: 1.2; }
+.badgeText small {
+  color: var(--on-dark-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.badgeText b {
+  margin-top: 2px;
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ------------------------------------------------------------ hand-held phone */
+.media {
+  position: relative;
+  height: clamp(560px, 40vw, 580px);
+}
+.handStage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(680px, 60vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+}
+.hand {
+  z-index: 1;
+  object-fit: contain;
+  object-position: center;
+}
+.handStage .device {
+  position: absolute;
+  top: 7%;
+  left: 16.5%;
+  z-index: 3;
+  width: 35%;
+  transform: rotate(-0.7deg);
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+  .copy { max-width: 620px; }
+  .media { height: clamp(460px, 105vw, 500px); }
+  .handStage { width: min(600px, 145vw); }
+}
+@media (max-width: 767px) {
+  .media { height: clamp(420px, 115vw, 480px); }
+  .handStage { left: 66%; width: min(540px, 135vw); }
+}
+@media (max-width: 600px) {
+  .title { font-size: clamp(2.25rem, 8vw, 3rem); }
+  .badges { gap: 10px; margin-top: 28px; }
+  .badge { min-height: 60px; padding-inline: 14px; }
+}

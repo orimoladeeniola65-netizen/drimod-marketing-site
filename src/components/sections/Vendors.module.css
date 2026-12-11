@@ -1,0 +1,200 @@
+/* ==========================================================================
+   For vendors (after calendly.com's "Actionable recaps"): copy and points on
+   the left, the vendor's real screen in a soft mint frame on the right
+   ========================================================================== */
+.section {
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--surface); /* no top hairline: the page-wide grid runs on from For buyers */
+}
+/* faint line grid in the two outer margins only (same as How it works): it
+   never reaches the content, so it can't run into the point dividers */
+.section::before,
+.section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* each half of the section, fading toward the middle: the same grid as
+     How it works and For vendors, so the lines run on unbroken from one
+     section into the next */
+  width: 50%;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(6, 40, 49, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 40, 49, 0.08) 1px, transparent 1px);
+}
+.section::before {
+  left: 0;
+  background-position: -1px var(--grid-y, 0px); /* on the page-wide grid (GridAlign) */
+  mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.4) 20%, transparent 50%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.4) 20%, transparent 50%);
+}
+.section::after {
+  right: 0;
+  background-position: right -1px top var(--grid-y, 0px);
+  mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.4) 20%, transparent 50%);
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.4) 20%, transparent 50%);
+}
+
+/* ------------------------------------------------------------ layout */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: stretch;
+  gap: 64px;
+}
+
+/* ------------------------------------------------------------ copy */
+.pill {
+  display: inline-block;
+  padding: 4px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--petrol);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.title {
+  margin: 16px 0 0;
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.sub {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+.cta { margin-top: 24px; } /* subtitle → button: 24px (2026-12-09) */
+
+/* the three points: the same rows as For buyers (stacked): a round icon,
+   title 20/28, line 16/24, hairlines with 24px either side */
+.points {
+  margin: 40px 0 0; /* button → first point: 40px (32 looked tight under the button shadow) */
+  padding: 0;
+  list-style: none;
+}
+.point {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center; /* the icon sits level with its title */
+  column-gap: 16px;
+}
+.point + .point { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); } /* 24px either side of the line */
+.icon {
+  position: relative;
+  top: 2px; /* optical: level with the title's lowercase letters, not its line box */
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--mint-100);
+  color: var(--petrol);
+}
+.pointTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.02em;
+}
+.pointBody {
+  grid-column: 2;
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------ the frame */
+/* mint, after the hero button */
+/* on desktop the frame runs the full height of the copy column */
+.frameWrap { display: flex; order: -1; } /* image left, copy right (on phones the copy comes first) */
+.frame {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-height: 600px;
+  overflow: hidden;
+  border-radius: 32px;
+  /* the hero button's mint, softened: pale at the top, deepening toward
+     #8ae7ca at the bottom edge (the full-strength version read too loud) */
+  background:
+    linear-gradient(180deg, #e6f8f1 0%, #c8f2e3 45%, #a8ebd5 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+/* a faint line grid in the top corner only */
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+  background-image:
+    linear-gradient(to right, rgba(6, 40, 49, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 40, 49, 0.07) 1px, transparent 1px);
+  mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 60%);
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 60%);
+}
+/* the phone's cut edge melts into the frame */
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 48px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(168, 235, 213, 0), #a8ebd5);
+}
+/* the phone rises from the bottom edge, its lower part cropped by the frame */
+.phone {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  right: 0;
+  width: 288px;
+  margin-inline: auto;
+}
+
+/* desktop: a bigger phone pinned to the bottom, cut just under the order */
+@media (min-width: 1024px) {
+  .phone { top: auto; bottom: -112px; width: 320px; }
+}
+
+/* motion: as in For buyers, the phone rises in once and then stays still */
+@keyframes rise { from { opacity: 0; translate: 0 48px; } }
+.frame:not([data-inview]) .phone { opacity: 0; }
+.frame[data-inview] .phone { animation: rise 0.9s var(--ease) 0.15s backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .frame .phone { animation: none !important; opacity: 1; }
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .frameWrap { order: 0; }
+  .frame { min-height: 0; height: 512px; }
+}
+@media (max-width: 767px) {
+  .title { font-size: 32px; line-height: 40px; }
+  .cta { width: 100%; }
+  /* as For buyers on phones: icon above the title */
+  .point { display: block; }
+  .icon { top: 0; }
+  .pointTitle { margin-top: 16px; }
+  .frame { height: 480px; border-radius: 24px; }
+  .phone { top: 48px; width: 248px; }
+}

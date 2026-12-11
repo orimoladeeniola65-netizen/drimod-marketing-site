@@ -1,0 +1,329 @@
+/* ==========================================================================
+   How it works: light section, left-aligned header and alternating cards.
+   Each card puts the step on the left and its Drimod visual on the right.
+   ========================================================================== */
+.section {
+  overflow: clip; /* clip, not hidden: hidden would stop the cards sticking */
+  isolation: isolate;
+  border-top: 1px solid var(--line);
+  background: #fff; /* pure white (trial; was the soft mint #eaf6f1) */
+}
+/* faint straight-line grid on the outer left and right edges only, faded
+   out well before the middle (as in the hero) */
+.section::before,
+.section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* each half of the section, fading toward the middle */
+  width: 50%;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(6, 40, 49, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 40, 49, 0.08) 1px, transparent 1px);
+}
+.section::before {
+  left: 0;
+  background-position: -1px var(--grid-y, 0px); /* on the page-wide grid (GridAlign) */
+  mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.4) 20%, transparent 50%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.4) 20%, transparent 50%);
+}
+.section::after {
+  right: 0;
+  background-position: right -1px top var(--grid-y, 0px);
+  mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.4) 20%, transparent 50%);
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.4) 20%, transparent 50%);
+}
+
+/* ------------------------------------------------------------ header */
+.head {
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
+}
+/* section label: a plain bordered pill */
+.pill {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 4px 16px;
+  border: 1px solid rgba(6, 40, 49, 0.08);
+  border-radius: 999px;
+  background: #eaf6f1; /* the light mint */
+  color: var(--petrol);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.head :global(.h2) {
+  margin-top: 0;
+  font-size: clamp(32px, 3.3vw, 44px);
+  text-wrap: balance;
+}
+.head :global(.sub) { margin: 16px auto 0; }
+
+/* ------------------------------------------------------------ bento */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.wide { grid-column: span 7; }
+.narrow { grid-column: span 5; }
+
+.tile {
+  --pad: 32px; /* the one inner spacing: top, left, right, and round the visuals */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 544px;
+  border: 4px solid var(--white); /* a thin white stroke round every card */
+  border-radius: 24px;
+  color: var(--petrol);
+}
+
+/* flat colours, dark and light alternating */
+.mintAccent { background: var(--mint-100); }
+.softMint { background: var(--surface-soft); }
+.sand { background: #f5e6c6; } /* the brand amber, softened */
+.photoTile { background: var(--petrol); color: var(--white); }
+
+/* our faded line pattern, strongest in the top right corner */
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 44px 44px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(circle at 100% 0%, #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 80%);
+}
+.softMint::before {
+  background-image:
+    linear-gradient(to right, rgba(6, 40, 49, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 40, 49, 0.08) 1px, transparent 1px);
+}
+.mintAccent::before {
+  background-image:
+    linear-gradient(to right, rgba(6, 40, 49, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 40, 49, 0.05) 1px, transparent 1px);
+}
+.sand::before {
+  background-image:
+    linear-gradient(to right, rgba(138, 100, 18, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 100, 18, 0.12) 1px, transparent 1px);
+}
+
+/* the boutique photo fills the card under a flat petrol tint, so the white
+   text stays clear */
+.bg { z-index: -2; object-fit: cover; object-position: 30% 40%; }
+.photoTile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(4, 30, 37, 0.64);
+  pointer-events: none;
+}
+.photoTile::before { display: none; } /* the photo is its texture */
+
+/* ------------------------------------------------------------ text (top) */
+.text { padding: var(--pad) var(--pad) 0; }
+.num {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--petrol);
+}
+.photoTile .num { background: rgba(255, 255, 255, 0.12); color: var(--white); }
+.title {
+  margin: 16px 0 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.03em;
+  color: inherit;
+}
+.body {
+  max-width: 480px;
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--body);
+  text-wrap: pretty;
+}
+.photoTile .body { color: rgba(255, 255, 255, 0.84); }
+
+/* ------------------------------------------------------------ visual (below) */
+.visual {
+  position: relative;
+  flex: 1;
+  min-height: 288px;
+  margin-top: var(--pad);
+}
+/* phones rise from the card's bottom edge, centred */
+.phone {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 224px;
+  transform: translateX(-50%);
+}
+/* the real transaction summary, centred like the phones, with two faded
+   layers stepping down and right beneath it (a stack of earlier payouts) */
+.deck {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  isolation: isolate;
+  width: min(60%, 336px);
+  --dx: -50%;
+  translate: var(--dx) 0;
+}
+.deck::before,
+.deck::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 16px;
+  pointer-events: none;
+}
+.deck::before { translate: 16px 16px; background: rgba(6, 40, 49, 0.10); }
+.deck::after { z-index: -2; translate: 32px 32px; background: rgba(6, 40, 49, 0.06); }
+/* the doorstep photo, inset on the same edges as the text */
+.photoFrame {
+  overflow: hidden;
+  margin: var(--pad) var(--pad) var(--pad);
+  border-radius: 16px;
+}
+.summaryFrame { margin: var(--pad); }
+.photo { object-fit: cover; object-position: 50% 24%; } /* both faces, the two phones and the parcel */
+
+/* ------------------------------------------------------------ tag */
+/* one small tag per visual, in its bottom left corner on the 32px grid
+   (16px inside the inset photo) */
+.tag {
+  position: absolute;
+  z-index: 3;
+  left: var(--pad);
+  bottom: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 16px 32px -16px rgba(4, 30, 37, 0.4);
+  color: var(--petrol);
+}
+.photoFrame .tag { left: 16px; bottom: 16px; }
+.tagIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--mint-50);
+  color: var(--green);
+}
+.tagWait { background: #fdf3dc; color: #8a6412; }
+.tagText { display: flex; flex-direction: column; }
+.tagText small {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--muted);
+}
+.tagText b {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 899px) {
+  .wide,
+  .narrow { grid-column: span 12; }
+  .tile { min-height: 0; }
+  .deck { width: min(76%, 336px); --dx: calc(-50% - 16px); } /* room for the layers */
+  .visual:has(.deck) { min-height: 288px; }
+}
+@media (max-width: 480px) {
+  .tile { --pad: 24px; }
+  .title { font-size: 24px; line-height: 32px; }
+  .phone { width: 208px; }
+  .visual { min-height: 304px; }
+  .deck { width: min(86%, 336px); }
+}
+
+/* ------------------------------------------------------------ motion */
+/* Calm entrance once each visual scrolls into view (the card itself has
+   already risen in via Reveal): the phone settles up from the bottom edge,
+   then its app cards follow one by one; the summary rises and its two layers
+   fan out beneath it; the doorstep photo eases from a slight zoom and its tag
+   rises last. Keyframes (fill: backwards) so hover transitions still work
+   after the entrance. Hover: small lifts, nothing more. */
+@keyframes rise {
+  from { opacity: 0; translate: 0 40px; }
+}
+@keyframes riseSmall {
+  from { opacity: 0; translate: 0 12px; }
+}
+@keyframes settle {
+  from { scale: 1.08; }
+}
+@keyframes riseDeck {
+  from { opacity: 0; translate: var(--dx) 40px; }
+}
+@keyframes fan {
+  from { opacity: 0; translate: 0 0; }
+}
+
+/* hidden until the visual is in view */
+.visual:not([data-inview]) .phone,
+.visual:not([data-inview]) .deck,
+.visual:not([data-inview]) .tag { opacity: 0; }
+
+.visual[data-inview] .phone { animation: rise 0.9s var(--ease) 0.15s backwards; }
+.visual[data-inview] .phone [data-app-card] { animation: riseSmall 0.6s var(--ease) 0.55s backwards; }
+.visual[data-inview] .phone [data-app-card] + [data-app-card] { animation-delay: 0.7s; }
+
+.visual[data-inview] .deck { animation: riseDeck 0.9s var(--ease) 0.15s backwards; }
+.visual[data-inview] .deck::before { animation: fan 0.7s var(--ease) 0.7s backwards; }
+.visual[data-inview] .deck::after { animation: fan 0.7s var(--ease) 0.82s backwards; }
+
+.visual[data-inview] .photo { animation: settle 1.4s var(--ease) backwards; }
+.visual[data-inview] .tag { animation: riseSmall 0.6s var(--ease) 0.6s backwards; }
+
+/* hover (mouse only) */
+.phone,
+.photo { transition: translate 0.5s var(--ease), scale 0.8s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .phone { translate: 0 -8px; }
+  .tile:hover .photo { scale: 1.03; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visual .phone,
+  .visual .phone [data-app-card],
+  .visual .deck,
+  .visual .deck::before,
+  .visual .deck::after,
+  .visual .photo,
+  .visual .tag { animation: none !important; transition: none; opacity: 1; }
+}

@@ -1,0 +1,210 @@
+/* ==========================================================================
+   Built-in protection: one deep brand section, with copy left and the buyer
+   Pay ID screen rising from the section's bottom edge.
+   ========================================================================== */
+.section {
+  --section-space: clamp(40px, 6vw, 64px);
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--section-space) 0;
+  background: linear-gradient(180deg, #041e25 0%, #062831 55%, #0b3a44 100%);
+  color: var(--white);
+  isolation: isolate;
+}
+.naira {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  right: 7%;
+  z-index: 0;
+  color: rgba(138, 231, 202, 0.09);
+  font-size: clamp(460px, 48vw, 680px);
+  font-weight: 650;
+  line-height: 0.9;
+  pointer-events: none;
+  user-select: none;
+}
+/* faint mint line grid from each outer edge, fading inward (as in the hero) */
+.section::before,
+.section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(138, 231, 202, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 231, 202, 0.08) 1px, transparent 1px);
+}
+.section::before {
+  left: 0;
+  background-position: -1px -1px;
+  mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 62%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 62%);
+}
+.section::after {
+  right: 0;
+  background-position: right -1px top -1px;
+  mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 62%);
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 62%);
+}
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(48px, 6vw, 96px);
+  align-items: start;
+}
+
+/* ------------------------------------------------------------ copy */
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  max-width: 540px;
+}
+.pill {
+  display: inline-flex;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.title {
+  margin: 16px 0 0;
+  font-size: clamp(2rem, 1.3rem + 2.2vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.sub {
+  margin: 16px 0 0;
+  max-width: 30em;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--on-dark);
+  text-wrap: pretty;
+}
+/* the three protections: a quiet ticked row, no boxes */
+.chips {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* each point is a quiet bordered pill */
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--white);
+}
+.chipTick {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--petrol);
+}
+
+/* ------------------------------------------------------------ composition */
+/* Transparent staging only: the protection section itself is the backdrop. */
+.visual {
+  position: relative;
+  min-height: 480px;
+  overflow: visible;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  color: var(--petrol);
+}
+.fade {
+  --fade-start: calc(100% - 68px);
+  --fade-mid: calc(100% - 44px);
+  --fade-end: calc(100% - 18px);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 var(--fade-start),
+    rgba(0, 0, 0, 0.86) var(--fade-mid),
+    rgba(0, 0, 0, 0.38) var(--fade-end),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 var(--fade-start),
+    rgba(0, 0, 0, 0.86) var(--fade-mid),
+    rgba(0, 0, 0, 0.38) var(--fade-end),
+    transparent 100%
+  );
+}
+
+.phone {
+  position: absolute;
+  top: auto;
+  bottom: -173px;
+  left: 50%;
+  z-index: 1;
+  width: 280px;
+  margin-left: -140px;
+}
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 960px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .copy { max-width: 620px; }
+  .visual { max-width: none; }
+  .naira {
+    right: -4%;
+    font-size: min(58vw, 500px);
+  }
+}
+@media (max-width: 600px) {
+  .visual { min-height: 420px; }
+  .fade {
+    --fade-start: calc(100% - 58px);
+    --fade-mid: calc(100% - 38px);
+    --fade-end: calc(100% - 16px);
+  }
+  .phone { bottom: -137px; width: 240px; margin-left: -120px; }
+  .naira {
+    right: -8%;
+    font-size: min(78vw, 360px);
+  }
+}
+
+/* ------------------------------------------------------------ motion */
+.scene:not([data-inview]) .phone { opacity: 0; }
+
+.scene[data-inview] .phone { animation: windowIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes windowIn { from { opacity: 0; translate: 0 1.6em; } }
+@media (prefers-reduced-motion: reduce) {
+  .scene[data-inview] * { animation: none !important; }
+}

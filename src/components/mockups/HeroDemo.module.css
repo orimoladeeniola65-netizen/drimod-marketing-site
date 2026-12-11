@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Hero phone demo (see HeroDemo.tsx)
+   The two screens come from AppScreens (sized in cqw of the phone).
+   ========================================================================== */
+.stage {
+  position: relative;
+  width: var(--phone-w, 360px);
+  margin-inline: auto;
+}
+
+/* The shared Phone component supplies the device frame and status bar. */
+.inlineStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------ phone */
+.phone {
+  position: relative;
+  aspect-ratio: 9 / 19.5;
+  container-type: inline-size;
+}
+.frame {
+  height: 100%;
+  padding: 2.4cqw;
+  border-radius: 15cqw;
+  background: #0b1214;
+  box-shadow:
+    inset 0 0 0 0.5cqw #2a3436,
+    0 0 0 0.35cqw rgba(255, 255, 255, 0.55),
+    0 4cqw 8cqw -2cqw rgba(4, 30, 37, 0.35);
+}
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12.8cqw;
+  background: #fff;
+  color: #0b1214;
+}
+.status {
+  position: relative;
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.8cqw;
+  height: 12cqw;
+  padding: 1.6cqw 7cqw 0 8.6cqw;
+  font-size: 4.2cqw;
+}
+.time { margin-right: auto; font-weight: 600; letter-spacing: -0.01em; }
+.island {
+  position: absolute;
+  top: 2.6cqw;
+  left: 50%;
+  width: 30%;
+  height: 8.4cqw;
+  border-radius: 999px;
+  background: #0b1214;
+  transform: translateX(-50%);
+}
+.signal { display: inline-flex; align-items: flex-end; gap: 0.55cqw; height: 3.2cqw; }
+.signal i { display: block; width: 0.9cqw; border-radius: 1px; background: currentColor; }
+.signal i:nth-child(1) { height: 30%; }
+.signal i:nth-child(2) { height: 55%; }
+.signal i:nth-child(3) { height: 78%; }
+.signal i:nth-child(4) { height: 100%; }
+.battery {
+  position: relative;
+  width: 6.6cqw;
+  height: 3.2cqw;
+  border: 1.2px solid currentColor;
+  border-radius: 1cqw;
+}
+.battery::after {
+  content: "";
+  position: absolute;
+  inset: 1.2px 1.4cqw 1.2px 1.2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+/* ------------------------------------------------------------ screens */
+.views {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  transition: opacity 0.5s ease;
+}
+.inlineStage .views { width: 100%; height: 100%; }
+.faded { opacity: 0; }
+.instant,
+.instant * { transition: none !important; }
+
+.view {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 0.75s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.75s ease;
+}
+/* iOS-style push: the first screen slides a little left and dims,
+   the Pay ID page slides in over it from the right */
+.viewB {
+  transform: translateX(100%);
+  box-shadow: -2cqw 0 6cqw rgba(4, 30, 37, 0.14);
+}
+.viewA.away { transform: translateX(-28%); opacity: 0.55; }
+.viewB.here { transform: translateX(0); }
+
+/* the screens themselves are built in AppScreens (tidied app UI) */
+.view > * { height: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .view, .views { transition: none; }
+}
