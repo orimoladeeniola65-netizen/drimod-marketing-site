@@ -1,8 +1,6 @@
-/* ==========================================================================
+/* ========================================================================
    Drimod design tokens
-   Brand colours unchanged from drimod.tech. Visual language after mansa.xyz:
-   tight sans headlines, mono uppercase labels, hairline borders, soft glows.
-   ========================================================================== */
+   ======================================================================== */
 :root {
   /* Brand */
   --petrol: #062831;        /* primary (replaces the reference's black) */
@@ -236,8 +234,7 @@ em { font-style: normal; }
 .btn svg { transition: transform 0.25s var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
 
-/* Buttons have a little texture (after saasframe.io's nav buttons): a top-lit
-   gradient, a hairline highlight on the top edge and a soft layered shadow. */
+/* Dark primary button with a top highlight and a soft layered shadow. */
 .btn--dark {
   border-color: #041e25;
   background: radial-gradient(120% 140% at 30% 0%, #1f5561 0%, #0b3a44 48%, #062831 100%);
@@ -297,7 +294,7 @@ em { font-style: normal; }
     0 10px 22px rgba(6, 40, 49, 0.08);
 }
 
-/* Soft grey pill (hero reference secondary) */
+/* Soft neutral button for secondary actions. */
 .btn--soft { background: var(--mist); color: var(--petrol); }
 .btn--soft:hover { background: var(--line); }
 

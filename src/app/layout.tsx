@@ -4,7 +4,7 @@ import { Geist_Mono } from "next/font/google";
 import { MotionProvider } from "@/components/ui/motion";
 import "./globals.css";
 
-// Dropa: same font files and setup as the Sellit site (E-com Web)
+// Load the local Dropa font files for the site typography.
 const dropa = localFont({
   src: [
     { path: "./fonts/dropa-400.woff2", weight: "400", style: "normal" },

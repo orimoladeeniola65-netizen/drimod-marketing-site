@@ -1,10 +1,6 @@
-/* ==========================================================================
-   For buyers (after grey.co's "A truly global foreign account"): a petrol
-   panel on the soft mint page. Top: copy left, the phone's top half right,
-   rising out of a divider line. Bottom: three point cards.
-   Every size sits on the 4px grid: type 12 / 16 / 20, line heights
-   16 / 24 / 28, spacing 8 / 16 / 24 / 32 / 48 / 64.
-   ========================================================================== */
+/* ========================================================================
+   Buyer overview panel and phone mockup.
+   ======================================================================== */
 .section {
   overflow: hidden;
   isolation: isolate;
@@ -99,7 +95,7 @@
   color: var(--on-dark);
   text-wrap: pretty;
 }
-.cta { margin-top: 24px; } /* subtitle → button: 24px, as For vendors (2026-12-09) */
+.cta { margin-top: 24px; }
 
 /* the phone rises out of the divider: its lower part fades into the line */
 .visual {

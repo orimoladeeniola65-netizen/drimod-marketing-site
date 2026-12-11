@@ -5,11 +5,7 @@ import { FAQ, SUPPORT } from "@/content/copy";
 import { Reveal } from "@/components/ui/motion";
 import s from "./Faq.module.css";
 
-/*
- * FAQ, after payd.io ("Common questions"): heading on the left; on the right a
- * pill tab bar (General / Buyers / Vendors, 4-5 questions each) above a plain accordion with + icons.
- * Its own section with its own background, clearly apart from Pricing.
- */
+/* Frequently asked questions grouped by topic. */
 type TabId = (typeof FAQ.tabs)[number]["id"];
 
 export default function Faq() {

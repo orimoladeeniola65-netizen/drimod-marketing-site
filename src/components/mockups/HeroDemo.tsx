@@ -10,7 +10,7 @@ import s from "./HeroDemo.module.css";
 /*
  * The hero phone: a short, looping demo of the same buyer home screen used in
  * For Buyers, followed by the transaction detail screen rebuilt from the
- * client's capture (see HeroScreens.tsx):
+ * supplied screen reference (see HeroScreens.tsx):
  *   1. "Transactions": a Pay ID is typed into Make a payment, then Continue is tapped
  *   2. the screen pushes to that Pay ID's page (QR code, escrow timeline)
  * Runs only while on screen; with reduced motion it shows one still frame

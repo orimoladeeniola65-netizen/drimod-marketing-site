@@ -6,21 +6,7 @@ import { LockIcon, Phone, Stage } from "@/components/mockups/Phone";
 import { EscrowScreen, PayIdScreen, SummaryCard } from "@/components/mockups/AppScreens";
 import s from "./HowItWorks.module.css";
 
-/*
- * How it works, as a bento: wide + narrow, then narrow + wide; dark and
- * light cards alternate diagonally. Every card has one structure (the
- * hierarchy after grey.co): the step pill, a bold title and one line of
- * text at the top; the visual below. Only the photo (step 3) gets a small tag
- * (label + value): on the app screens it would repeat what they show.
- * Sizes and spacing sit on a 4px grid (see the CSS). No gradients.
- *   1 (wide, boutique photo under a flat petrol tint, Burgess Milner,
- *     Unsplash License)  the vendor's Pay ID screen (AppScreens: QR, Share)
- *   2 (narrow, amber-sand) the buyer's escrow timeline (AppScreens)
- *   3 (narrow, light mint)  at her door the buyer shows her code to the rider (AI-generated image, Gamma) + the OTP
- *   4 (wide, mint accent)   the transaction summary (AppScreens), same ₦1,000,000
- *                          Pay ID (3% capped at ₦5,000 -> ₦995,000)
- * The app screens are rebuilt in code and kept in the mockups folder.
- */
+/* Four steps in alternating cards, each with a short description and visual. */
 type Step = (typeof HOW.steps)[number];
 
 export default function HowItWorks() {

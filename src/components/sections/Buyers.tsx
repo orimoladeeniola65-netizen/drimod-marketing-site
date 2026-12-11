@@ -5,15 +5,7 @@ import { Phone, Stage } from "@/components/mockups/Phone";
 import { BuyerHomeScreen } from "@/components/mockups/AppScreens";
 import s from "./Buyers.module.css";
 
-/*
- * For buyers, after grey.co's "A truly global foreign account": one petrol
- * panel on the soft mint page.
- *   top:    the title, one line and the button on the left; on the right the
- *           top half of the phone (header, search, status filters and one
- *           delivered order: the app's screen tidied, see AppScreens),
- *           fading into the thin divider line it rises out of
- *   bottom: three buyer points as plain columns, parted by thin lines.
- */
+/* Buyer overview with a phone mockup and three concise benefit points. */
 
 export default function Buyers() {
   return (

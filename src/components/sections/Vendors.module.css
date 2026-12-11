@@ -1,7 +1,6 @@
-/* ==========================================================================
-   For vendors (after calendly.com's "Actionable recaps"): copy and points on
-   the left, the vendor's real screen in a soft mint frame on the right
-   ========================================================================== */
+/* ========================================================================
+   Vendor overview with a phone mockup and benefit list.
+   ======================================================================== */
 .section {
   overflow: hidden;
   isolation: isolate;
@@ -75,7 +74,7 @@
   text-wrap: pretty;
 }
 
-.cta { margin-top: 24px; } /* subtitle → button: 24px (2026-12-09) */
+.cta { margin-top: 24px; }
 
 /* the three points: the same rows as For buyers (stacked): a round icon,
    title 20/28, line 16/24, hairlines with 24px either side */
